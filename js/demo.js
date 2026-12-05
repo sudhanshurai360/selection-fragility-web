@@ -202,7 +202,8 @@ function makeBoard(root, opts = {}) {
     const maxN = st.data.curve.length - 1;
     st.N = Math.max(0, Math.min(maxN, n));
     render(animate);
-    if (opts.hash) updateHash(st);
+    // NB: we deliberately do NOT write the URL hash on interaction — that would make
+    // every reload deep-scroll past the hero. The hash is written only on "Copy link".
   }
 
   function load(key, animate = false) {
@@ -210,7 +211,6 @@ function makeBoard(root, opts = {}) {
     const { flipN, hasFlip } = classify(st.data);
     st.N = hasFlip ? Math.max(0, flipN - 1) : Math.floor((st.data.curve.length - 1) / 2);
     buildRows(); render(animate);
-    if (opts.hash) updateHash(st);
     opts.onLoad && opts.onLoad(key);
   }
 
