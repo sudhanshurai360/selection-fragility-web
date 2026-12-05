@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>selection-fragility — is your leaderboard winner real?</title>
+<meta name="description" content="Stress-test any model ranking by deleting its luckiest periods. If one or two removals flip the winner, the result was fragile. Runs the real Python/R statistics in your browser."/>
+<meta property="og:title" content="selection-fragility — is your leaderboard winner real?"/>
+<meta property="og:description" content="Delete the luckiest periods and watch the winner flip. The real statistics, live in your browser."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+
+<!-- no-flash theme: apply saved/preferred theme before first paint -->
+<script>
+(function(){try{var t=localStorage.getItem("sf-theme");
+if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tokens.css"/>
+<link rel="stylesheet" href="css/site.css"/>
+<style>
+  .nudge{position:absolute;top:-26px;left:0;background:var(--ink);color:var(--bg);font-family:var(--font-mono);
+    font-size:11px;padding:2px 8px;border-radius:var(--r-pill);opacity:0;transform:translateY(4px);
+    transition:opacity var(--d-base),transform var(--d-base);pointer-events:none}
+  .nudge.show{opacity:1;transform:translateY(0)}
+  .flip-badge{display:inline-block;margin-left:8px;font-family:var(--font-mono);font-size:11px;font-weight:700;
+    color:var(--fragile);opacity:0;transition:opacity var(--d-base)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <span class="brand"><span class="crown">♔</span> selection&#8209;fragility</span>
+    <span class="nav-spacer"></span>
+    <a class="navlink" href="#your-data">Demo</a>
+    <a class="navlink" href="#rigor">How it works</a>
+    <a class="navlink" href="docs/">Docs</a>
+    <div class="nav-dd">
+      <button type="button" class="navlink nav-dd-btn" id="gh-dd" aria-haspopup="true" aria-expanded="false">GitHub ▾</button>
+      <div class="nav-dd-menu" role="menu" aria-labelledby="gh-dd">
+        <a role="menuitem" href="https://github.com/sudhanshurai360/selection-fragility" target="_blank" rel="noopener"><b>Python</b> · selection-fragility</a>
+        <a role="menuitem" href="https://github.com/sudhanshurai360/selectionfragility" target="_blank" rel="noopener"><b>R</b> · selectionfragility</a>
+      </div>
+    </div>
+    <button id="theme-toggle" class="icon-btn" aria-label="Toggle light / dark theme" title="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-grid">
+    <!-- copy -->
+    <div class="hero-copy">
+      <p class="eyebrow">Open source · Python &amp; R</p>
+      <h1 class="title">Is your leaderboard winner <span class="accent">real</span>?</h1>
+      <p class="lede">A ranking can hinge on a handful of lucky periods. <b>selection&#8209;fragility</b> deletes the luckiest ones and shows you whether the winner survives — or flips. Here it runs the real statistics, live in your browser.</p>
+      <div class="install">
+        <span class="dollar">$</span><code id="install-cmd">pip install selection-fragility</code>
+        <button class="btn btn-ghost btn-sm" id="copy-install" aria-label="Copy install command">copy</button>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#your-data">Try it on your data ↓</a>
+        <a class="btn btn-secondary" href="docs/">Read the docs</a>
+      </div>
+    </div>
+
+    <!-- demo -->
+    <div class="hero-demo">
+      <div class="card demo" id="demo">
+        <div class="demo-toolbar">
+          <span class="demo-tag">Live leaderboard</span>
+          <span class="demo-tag demo-tag-lang">Python = R</span>
+        </div>
+
+        <div class="board"><div class="crown-float">♔</div></div>
+
+        <div class="slider-wrap">
+          <div class="slider-row">
+            <button class="stepper" data-dir="down" aria-label="Remove one fewer period">−</button>
+            <div class="slider-track-wrap">
+              <span class="nudge">drag →</span>
+              <input type="range" class="slider" min="0" max="6" value="0"
+                     aria-label="Number of worst periods removed"/>
+              <span class="kstar-tick hidden"><span>k*</span></span>
+            </div>
+            <button class="stepper" data-dir="up" aria-label="Remove one more period">+</button>
+          </div>
+          <div class="slider-labels"><span>keep all</span><span class="slider-max-label">remove 6</span></div>
+          <div class="slider-foot">
+            <span class="slider-readout"></span>
+            <button class="try-flip" type="button">▶&nbsp; Watch it flip</button>
+          </div>
+          <div class="deleted-chips"></div>
+        </div>
+
+        <div class="verdict" data-class="fragile">
+          <div class="verdict-head">
+            <span class="verdict-badge">⚑ Fragile</span>
+            <span class="verdict-kstar"></span>
+          </div>
+          <p class="verdict-text"></p>
+          <p class="verdict-sub"></p>
+          <div class="meter">
+            <div class="meter-bar"><span class="meter-marker"></span></div>
+            <div class="meter-caption"></div>
+          </div>
+          <div class="share-row">
+            <button class="btn btn-secondary btn-sm" data-share="link">🔗 Copy link</button>
+            <button class="btn btn-secondary btn-sm" data-share="badge">🏷 Copy badge</button>
+            <button class="btn btn-secondary btn-sm" data-share="png">🖼 Save image</button>
+          </div>
+        </div>
+        <p class="source-note hidden"></p>
+        <p class="sr-only live-region" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- trust strip -->
+<section class="trust">
+  <div class="wrap trust-in">
+    <span class="badge">🔒 Runs entirely in your browser — nothing is uploaded</span>
+    <span class="sep">·</span>
+    <span class="badge">R == Python, bit-identical</span>
+    <span class="sep">·</span>
+    <span class="badge">MCS: Hansen–Lunde–Nason (2011)</span>
+    <span class="sep">·</span>
+    <span class="badge">MIT · PyPI · CRAN (in review) · Zenodo DOI</span>
+  </div>
+</section>
+
+<!-- run your own -->
+<section class="section wrap" id="your-data">
+  <p class="eyebrow">See it on your data</p>
+  <h2>Paste your own leaderboard, or pick an example</h2>
+  <p class="lede" style="margin-bottom:var(--s5)">First column = period label (week, task group, location…). Every other column = a model's loss, lower is better.</p>
+  <div class="ex-filter-row">
+    <div class="seg ex-filter" role="tablist" aria-label="Example type">
+      <button role="tab" data-filter="all" aria-selected="true">All examples</button>
+      <button role="tab" data-filter="real" aria-selected="false">🔬 Real data</button>
+    </div>
+    <span class="ex-filter-hint muted" id="ex-filter-hint"></span>
+  </div>
+  <div class="examples" style="margin-bottom:var(--s5)">
+    <div class="ex-card" role="button" tabindex="0" data-key="helm" data-real="true" aria-pressed="true">
+      <div class="ex-head">
+        <h3>LLM leaderboard</h3>
+        <span class="ex-head-right">
+          <button class="ex-info" type="button" aria-label="About this dataset" aria-expanded="false">i</button>
+          <span class="ex-tag ex-tag-real">Real data</span>
+        </span>
+      </div>
+      <p>Stanford HELM Lite: 8 top LLMs, 10 scenarios. One scenario decides #1.</p>
+      <div class="mini-meter" style="--pos:12%"></div>
+      <div class="ex-pop" role="tooltip">
+        <b>Stanford HELM</b> (Holistic Evaluation of Language Models) — a public LLM
+        benchmark. Columns are <b>models</b> (GPT-4o, Claude&nbsp;3.5 Sonnet, DeepSeek&nbsp;v3,
+        Llama&nbsp;3.1, Amazon Nova …); rows are <b>scenarios</b> — e.g. MMLU (knowledge),
+        GSM8K / MATH (math), MedQA (medicine), LegalBench (law), NarrativeQA (reading),
+        WMT (translation). Cells are <b>loss = 1 − accuracy</b> (lower = better).
+        <span class="ex-pop-src">Source: Stanford CRFM, HELM Lite v1.13.0.</span>
+      </div>
+    </div>
+    <div class="ex-card" role="button" tabindex="0" data-key="flusight" data-real="true" aria-pressed="false">
+      <div class="ex-head">
+        <h3>Flu forecasting</h3>
+        <span class="ex-head-right">
+          <button class="ex-info" type="button" aria-label="About this dataset" aria-expanded="false">i</button>
+          <span class="ex-tag ex-tag-real">Real data</span>
+        </span>
+      </div>
+      <p>CDC FluSight 2022–23: 7 teams, 31 weeks. The unanimous winner is fragile.</p>
+      <div class="mini-meter" style="--pos:10%"></div>
+      <div class="ex-pop" role="tooltip">
+        <b>CDC FluSight</b> — the U.S. CDC's open influenza-forecasting challenge. Each
+        column is a forecasting team's model; each row is a week. Cells are
+        <b>relative WIS</b> (the weighted interval score ÷ the FluSight baseline; lower =
+        more accurate). Teams include <b>PSI-DICE</b>, <b>MOBS-GLEAM_FLUH</b> (a mechanistic
+        GLEAM epidemic model from the MOBS Lab, Northeastern), <b>CMU-TimeSeries</b>
+        (Carnegie Mellon) and <b>Flusight-ensemble</b> (the hub's combined forecast).
+        <span class="ex-pop-src">Source: Mathis et&nbsp;al. (2024), <i>Nature Communications</i>, CC-BY-4.0.</span>
+      </div>
+    </div>
+    <div class="ex-card" role="button" tabindex="0" data-key="forecast" data-real="false" aria-pressed="false">
+      <div class="ex-head"><h3>Weekly forecast error</h3><span class="ex-tag">Illustrative</span></div>
+      <p>Four models, 12 weeks. The winner rides two lucky weeks.</p>
+      <div class="mini-meter" style="--pos:55%"></div>
+    </div>
+    <div class="ex-card" role="button" tabindex="0" data-key="robust" data-real="false" aria-pressed="false">
+      <div class="ex-head"><h3>A clear winner</h3><span class="ex-tag">Illustrative</span></div>
+      <p>Deleting periods never changes the ranking — robust.</p>
+      <div class="mini-meter" style="--pos:95%"></div>
+    </div>
+  </div>
+  <div class="card demo" id="demo-data" style="margin:var(--s4) 0 var(--s6)">
+    <div class="board"><div class="crown-float">♔</div></div>
+    <div class="slider-wrap">
+      <div class="slider-row">
+        <button class="stepper" data-dir="down" aria-label="Remove one fewer period">−</button>
+        <div class="slider-track-wrap">
+          <input type="range" class="slider" min="0" max="6" value="0" aria-label="Number of worst periods removed"/>
+          <span class="kstar-tick hidden"><span>k*</span></span>
+        </div>
+        <button class="stepper" data-dir="up" aria-label="Remove one more period">+</button>
+      </div>
+      <div class="slider-labels"><span>keep all</span><span class="slider-max-label">remove 6</span></div>
+      <div class="slider-foot">
+        <span class="slider-readout"></span>
+        <button class="try-flip" type="button">▶&nbsp; Watch it flip</button>
+      </div>
+      <div class="deleted-chips"></div>
+    </div>
+    <div class="verdict" data-class="fragile">
+      <div class="verdict-head">
+        <span class="verdict-badge">⚑ Fragile</span>
+        <span class="verdict-kstar"></span>
+      </div>
+      <p class="verdict-text"></p>
+      <p class="verdict-sub"></p>
+      <div class="meter">
+        <div class="meter-bar"><span class="meter-marker"></span></div>
+        <div class="meter-caption"></div>
+      </div>
+      <div class="share-row">
+        <button class="btn btn-secondary btn-sm" data-share="link">🔗 Copy link</button>
+        <button class="btn btn-secondary btn-sm" data-share="badge">🏷 Copy badge</button>
+        <button class="btn btn-secondary btn-sm" data-share="png">🖼 Save image</button>
+      </div>
+    </div>
+    <p class="source-note hidden"></p>
+    <p class="sr-only live-region" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
+  <div class="csv-head">
+    <span class="eyebrow" style="margin:0">Or bring your own — paste or upload a CSV</span>
+    <label class="sr-only" for="csv">Your CSV</label>
+    <button type="button" class="btn btn-ghost btn-sm" id="csv-upload-btn">⬆ Upload .csv</button>
+    <input type="file" id="csv-file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden/>
+  </div>
+  <textarea class="csv" id="csv" spellcheck="false" placeholder="week,Model A,Model B,Model C&#10;W1,0.51,0.50,0.55&#10;W2,0.48,0.47,0.53&#10;&#10;…or drag a .csv file onto this box. Nothing is uploaded — it runs in your browser."></textarea>
+  <div class="cta-row" style="margin-top:var(--s3)">
+    <button class="btn btn-primary" id="run">Analyze</button>
+    <span class="engine-chip busy" id="engine-chip"><span class="dot"></span><span id="engine-chip-text">warming up…</span></span>
+  </div>
+  <div class="err-card hidden" id="csv-error"></div>
+</section>
+
+<!-- rigor -->
+<section class="section wrap" id="rigor">
+  <p class="eyebrow">How it works</p>
+  <h2>The rigor, one glance away</h2>
+  <p class="lede" style="margin-bottom:var(--s5)">The demo is the quick read. Here's exactly what it computes — and where it can mislead.</p>
+  <details class="exp"><summary><span class="chev">›</span> What counts as a “period”?</summary>
+    <div class="exp-body">A period is one row of your loss panel — a week, a task group, a location, a forecast round. <b>k*</b> is the fewest rows you can delete before the top of the ranking changes. Choose rows to be the unit you actually care about being robust to; if you want robustness across locations, make each location a row.</div></details>
+  <details class="exp"><summary><span class="chev">›</span> What are k* and the Model Confidence Set?</summary>
+    <div class="exp-body"><b>k*</b> counts how many worst-case periods must be removed to flip the leaderboard winner — small k* means the lead is sensitive. The <b>Model Confidence Set</b> (Hansen, Lunde &amp; Nason 2011) is the set of models that can't be statistically separated from the best at the 95% level; a set larger than one means the top models are effectively tied.</div></details>
+  <details class="exp"><summary><span class="chev">›</span> When can this mislead?</summary>
+    <div class="exp-body">Deletion is worst-case and greedy, so k* is a lower bound on robustness, not a verdict of fraud. A small k* with an identified winner means the lead is real but thin; aggregation choices (e.g. averaging across locations before vs. after deletion) change what “a period” means. Read k* alongside the MCS, never alone.</div></details>
+  <details class="exp"><summary><span class="chev">›</span> Full report() output</summary>
+    <div class="exp-body"><pre class="report" id="report">—</pre></div></details>
+</section>
+
+<!-- quickstart -->
+<section class="section wrap" id="quickstart">
+  <p class="eyebrow">Quickstart</p>
+  <h2>Same answer in Python or R</h2>
+  <div class="seg" role="tablist" aria-label="Language" style="margin-block:var(--s4)">
+    <button role="tab" data-engine="python" aria-selected="true">Python</button>
+    <button role="tab" data-engine="r" aria-selected="false">R</button>
+  </div>
+  <pre class="report" data-lang="python"><code>pip install selection-fragility
+
+import selection_fragility as sf
+panel = sf.LossPanel.from_losses(losses, labels=weeks)
+print(sf.report(panel))          # verdict + leaderboard
+sf.fragility(losses)["k_star"]   # how many periods to flip</code></pre>
+  <pre class="report hidden" data-lang="r"><code>install.packages("selectionfragility")
+
+library(selectionfragility)
+panel <- loss_panel(losses, labels = weeks)
+report(panel)                    # verdict + leaderboard
+fragility(losses)$k_star         # how many periods to flip</code></pre>
+</section>
+
+<footer class="section wrap center muted" style="padding-block:var(--s7)">
+  <p>selection-fragility · MIT · built by Sudhanshu Rai · <a href="docs/">docs</a> · <a href="https://github.com/sudhanshurai360/selection-fragility" target="_blank" rel="noopener">source</a></p>
+</footer>
+</main>
+
+<script>
+  // theme toggle + install copy (tiny, inline)
+  document.getElementById("theme-toggle").addEventListener("click", function(){
+    var cur = document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+    document.documentElement.setAttribute("data-theme", cur);
+    try{ localStorage.setItem("sf-theme", cur); }catch(e){}
+  });
+  document.getElementById("copy-install").addEventListener("click", function(){
+    navigator.clipboard && navigator.clipboard.writeText("pip install selection-fragility");
+    this.textContent="✓"; var b=this; setTimeout(function(){b.textContent="copy";},1200);
+  });
+  // GitHub (Python / R) dropdown — hover works via CSS; this adds click/touch + keyboard.
+  (function(){
+    var dd=document.querySelector(".nav-dd"), btn=document.getElementById("gh-dd");
+    if(!dd||!btn) return;
+    btn.addEventListener("click", function(e){ e.stopPropagation();
+      var open=dd.classList.toggle("open"); btn.setAttribute("aria-expanded", open?"true":"false"); });
+    document.addEventListener("click", function(){ dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
+  })();
+</script>
+<script type="module" src="js/demo.js"></script>
+</body>
+</html>

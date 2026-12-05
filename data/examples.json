@@ -1,0 +1,881 @@
+{
+  "forecast": {
+    "title": "Weekly forecast error",
+    "unit": "week",
+    "blurb": "12 weeks of forecast loss for four models. Borealis wins — but only because of two lucky weeks.",
+    "csv": "week,Atlas,Borealis,Cirrus,Dynamo\nW1,0.508,0.503,0.521,0.572\nW2,0.479,0.467,0.503,0.555\nW3,0.483,0.490,0.531,0.561\nW4,0.402,0.259,0.494,0.540\nW5,0.572,0.580,0.552,0.604\nW6,0.546,0.537,0.541,0.588\nW7,0.487,0.489,0.512,0.549\nW8,0.531,0.518,0.550,0.571\nW9,0.511,0.524,0.533,0.566\nW10,0.478,0.481,0.520,0.552\nW11,0.539,0.416,0.541,0.547\nW12,0.488,0.494,0.523,0.560",
+    "report": "VERDICT: identified (MCS size 1 of 4)\n  (see RESOLUTION below -- identification alone does not mean the edge is\n   powered at this sample size)\n\nLEADERBOARD\n  Borealis        mean=0.4798  in MCS     periods won=6 (champion)\n  Atlas           mean=0.5020  excluded   periods won=5\n  Cirrus          mean=0.5268  excluded   periods won=1\n  Dynamo          mean=0.5638  excluded   periods won=0\n\nRESOLUTION\n  observed edge 4.6% vs MDE@80% power 8.5% -- cannot determine at this sample size\n  MCB bound: the champion's true edge over the binding rival is at most 12.3% (one-sided 95% upper bound) -- an upper limit only; it does NOT establish that a real edge exists (see VERDICT/RESOLUTION above).\n  (RESOLUTION assumes no autocorrelation in the per-period loss differential;\n   see ?resolution_report's Assumption section -- this is NOT checked at runtime)\n\nPIVOT\n  k*=2 of 12 periods (W4, W11) -- fragility read UNDETERMINED (observed edge below MDE at this sample size); see VERDICT/RESOLUTION above before treating this as evidence either way",
+    "models": [
+      "Atlas",
+      "Borealis",
+      "Cirrus",
+      "Dynamo"
+    ],
+    "labels": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8",
+      "W9",
+      "W10",
+      "W11",
+      "W12"
+    ],
+    "kstar": 2,
+    "pooled_winner": "Borealis",
+    "rival": "Atlas",
+    "reversal": false,
+    "concentration": 0.5375939849624061,
+    "mcs_size": 1,
+    "identified": true,
+    "curve": [
+      {
+        "n": 0,
+        "winner": "Borealis",
+        "means": {
+          "Atlas": 0.5019999999999999,
+          "Borealis": 0.47983333333333333,
+          "Cirrus": 0.5267500000000002,
+          "Dynamo": 0.5637499999999999
+        },
+        "deleted": []
+      },
+      {
+        "n": 1,
+        "winner": "Borealis",
+        "means": {
+          "Atlas": 0.511090909090909,
+          "Borealis": 0.49990909090909097,
+          "Cirrus": 0.5297272727272727,
+          "Dynamo": 0.5659090909090909
+        },
+        "deleted": [
+          "W4"
+        ]
+      },
+      {
+        "n": 2,
+        "winner": "Atlas",
+        "means": {
+          "Atlas": 0.5083,
+          "Borealis": 0.5083,
+          "Cirrus": 0.5286,
+          "Dynamo": 0.5678000000000001
+        },
+        "deleted": [
+          "W4",
+          "W11"
+        ]
+      },
+      {
+        "n": 3,
+        "winner": "Atlas",
+        "means": {
+          "Atlas": 0.5057777777777778,
+          "Borealis": 0.5072222222222221,
+          "Cirrus": 0.5262222222222221,
+          "Dynamo": 0.5674444444444444
+        },
+        "deleted": [
+          "W4",
+          "W11",
+          "W8"
+        ]
+      },
+      {
+        "n": 4,
+        "winner": "Atlas",
+        "means": {
+          "Atlas": 0.509125,
+          "Borealis": 0.51225,
+          "Cirrus": 0.5291250000000001,
+          "Dynamo": 0.5690000000000001
+        },
+        "deleted": [
+          "W4",
+          "W11",
+          "W8",
+          "W2"
+        ]
+      },
+      {
+        "n": 5,
+        "winner": "Atlas",
+        "means": {
+          "Atlas": 0.5038571428571428,
+          "Borealis": 0.5087142857142857,
+          "Cirrus": 0.5274285714285715,
+          "Dynamo": 0.5662857142857143
+        },
+        "deleted": [
+          "W4",
+          "W11",
+          "W8",
+          "W2",
+          "W6"
+        ]
+      },
+      {
+        "n": 6,
+        "winner": "Atlas",
+        "means": {
+          "Atlas": 0.5031666666666667,
+          "Borealis": 0.5096666666666666,
+          "Cirrus": 0.5285000000000001,
+          "Dynamo": 0.5653333333333334
+        },
+        "deleted": [
+          "W4",
+          "W11",
+          "W8",
+          "W2",
+          "W6",
+          "W1"
+        ]
+      }
+    ],
+    "T": 12
+  },
+  "robust": {
+    "title": "A clear winner",
+    "unit": "week",
+    "blurb": "Here the leader wins on the merits — deleting periods never changes the ranking.",
+    "csv": "week,Apollo,Beacon,Comet,Delta\nW1,0.401,0.512,0.548,0.602\nW2,0.388,0.524,0.551,0.597\nW3,0.412,0.508,0.539,0.611\nW4,0.395,0.531,0.560,0.588\nW5,0.403,0.519,0.544,0.605\nW6,0.390,0.515,0.552,0.599\nW7,0.408,0.527,0.541,0.613\nW8,0.399,0.509,0.558,0.590\nW9,0.411,0.521,0.547,0.604\nW10,0.393,0.517,0.550,0.596\nW11,0.406,0.523,0.543,0.609\nW12,0.397,0.511,0.556,0.592",
+    "report": "VERDICT: identified (MCS size 1 of 4)\n\nLEADERBOARD\n  Apollo          mean=0.4002  in MCS     periods won=12 (champion)\n  Beacon          mean=0.5181  excluded   periods won=0\n  Comet           mean=0.5491  excluded   periods won=0\n  Delta           mean=0.6005  excluded   periods won=0\n\nRESOLUTION\n  observed edge 29.4% vs MDE@80% power 2.2% -- resolved\n  MCB bound: the champion's true edge over the binding rival may be as large as 31.4%, at 95% confidence\n  (RESOLUTION assumes no autocorrelation in the per-period loss differential;\n   see ?resolution_report's Assumption section -- this is NOT checked at runtime)\n\nPIVOT\n  k*=12 of 12 periods (largest single contributor: W2) -- no constraint from Proposition 2.2 at this k*\n  concentration_share: 8.7% of the margin comes from the single largest-contribution period\n  pivot_agreement: 81.0% of subsamples name the same pivotal period",
+    "models": [
+      "Apollo",
+      "Beacon",
+      "Comet",
+      "Delta"
+    ],
+    "labels": [
+      "W1",
+      "W2",
+      "W3",
+      "W4",
+      "W5",
+      "W6",
+      "W7",
+      "W8",
+      "W9",
+      "W10",
+      "W11",
+      "W12"
+    ],
+    "kstar": 12,
+    "pooled_winner": "Apollo",
+    "rival": "Beacon",
+    "reversal": false,
+    "concentration": 0.09618104667609617,
+    "mcs_size": 1,
+    "identified": true,
+    "curve": [
+      {
+        "n": 0,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.40025,
+          "Beacon": 0.5180833333333333,
+          "Comet": 0.5490833333333334,
+          "Delta": 0.6004999999999999
+        },
+        "deleted": []
+      },
+      {
+        "n": 1,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.40136363636363637,
+          "Beacon": 0.5175454545454546,
+          "Comet": 0.5489090909090909,
+          "Delta": 0.6008181818181817
+        },
+        "deleted": [
+          "W2"
+        ]
+      },
+      {
+        "n": 2,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.40199999999999997,
+          "Beacon": 0.5162,
+          "Comet": 0.5478000000000001,
+          "Delta": 0.6020999999999999
+        },
+        "deleted": [
+          "W2",
+          "W4"
+        ]
+      },
+      {
+        "n": 3,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.4033333333333333,
+          "Beacon": 0.5163333333333333,
+          "Comet": 0.5473333333333333,
+          "Delta": 0.6024444444444444
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6"
+        ]
+      },
+      {
+        "n": 4,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.404625,
+          "Beacon": 0.51625,
+          "Comet": 0.547,
+          "Delta": 0.6032500000000001
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10"
+        ]
+      },
+      {
+        "n": 5,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.4041428571428571,
+          "Beacon": 0.5147142857142858,
+          "Comet": 0.5478571428571429,
+          "Delta": 0.6018571428571429
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7"
+        ]
+      },
+      {
+        "n": 6,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.4038333333333333,
+          "Beacon": 0.5133333333333333,
+          "Comet": 0.5486666666666667,
+          "Delta": 0.6006666666666667
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11"
+        ]
+      },
+      {
+        "n": 7,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.404,
+          "Beacon": 0.5122,
+          "Comet": 0.5496000000000001,
+          "Delta": 0.5998
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11",
+          "W5"
+        ]
+      },
+      {
+        "n": 8,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.40575,
+          "Beacon": 0.5125,
+          "Comet": 0.548,
+          "Delta": 0.60175
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11",
+          "W5",
+          "W12"
+        ]
+      },
+      {
+        "n": 9,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.4073333333333333,
+          "Beacon": 0.5126666666666666,
+          "Comet": 0.548,
+          "Delta": 0.6016666666666667
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11",
+          "W5",
+          "W12",
+          "W1"
+        ]
+      },
+      {
+        "n": 10,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.40549999999999997,
+          "Beacon": 0.5085,
+          "Comet": 0.5485,
+          "Delta": 0.6005
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11",
+          "W5",
+          "W12",
+          "W1",
+          "W9"
+        ]
+      },
+      {
+        "n": 11,
+        "winner": "Apollo",
+        "means": {
+          "Apollo": 0.412,
+          "Beacon": 0.508,
+          "Comet": 0.539,
+          "Delta": 0.611
+        },
+        "deleted": [
+          "W2",
+          "W4",
+          "W6",
+          "W10",
+          "W7",
+          "W11",
+          "W5",
+          "W12",
+          "W1",
+          "W9",
+          "W8"
+        ]
+      }
+    ],
+    "T": 12
+  },
+  "flusight": {
+    "title": "Flu forecasting (real data)",
+    "unit": "week",
+    "real": true,
+    "blurb": "31 weeks of the 2022–23 CDC FluSight season, 7 real forecasting teams (relative WIS, lower is better). The unanimous leaderboard winner turns out to be fragile.",
+    "source": "Data: Mathis et al. (2024), Nature Communications, CC-BY-4.0 — CDC FluSight 2022–23 hospital-admission forecasts.",
+    "sourceUrl": "https://doi.org/10.1038/s41467-024-50601-9",
+    "csv": "forecast_date,CMU-TimeSeries,Flusight-ensemble,MOBS-GLEAM_FLUH,PSI-DICE,SigSci-CREG,SigSci-TSENS,UMass-trends_ensemble\n2022-10-17,0.8032660966403664,0.8908124525436599,0.8178710948246454,0.6683547368305218,1.2381125306746779,0.9804716472439559,0.7091831457088464\n2022-10-24,0.6858168258820978,0.9328182005799617,0.6015763551967428,0.5039876731926921,1.1954432088876141,1.0299486499627468,0.7463971022908134\n2022-10-31,0.5542175481799549,0.8168586981086494,0.6683950795271234,0.6849015359917707,1.1388266534705933,0.9593295329681034,0.6776998698576228\n2022-11-07,0.6818468046453152,0.8042854854740649,0.8074873858436217,0.7942614456236429,1.0055890640987104,0.9061568199819646,0.7031996331491034\n2022-11-14,0.5550973809675188,0.8102908416990126,0.7523835324102357,0.8048652770576293,1.0077317948987292,0.8566350126033114,0.7573920800735783\n2022-11-21,0.6761525540057313,0.7805160087701729,0.7347280863628797,0.79660830863792,0.9649050654602784,0.801620387061473,0.6757884654244927\n2022-11-28,0.6763850659199978,0.6582882426030733,0.8466739354355497,0.7592143701601717,0.7917188779773633,0.8093183909145916,0.6671757818887095\n2022-12-05,1.1407590342327525,1.2613234935868067,0.9522422151051435,0.8950802012350342,1.6325873810167693,1.4638194874362203,1.0967416641895955\n2022-12-12,0.798177950633864,0.6629262752768227,0.5978372458797709,0.5228943680062013,1.9726237420738826,1.0045192953360405,0.9455791755485754\n2022-12-19,0.5806626454196977,0.6447276099071799,0.38357534102532237,0.5029533223083614,1.8890097599678808,1.2168725086271999,0.9283077305445889\n2022-12-26,0.46911942780664423,0.4835841930142482,0.2890996989363165,0.4825821171138129,1.7626895877499826,0.9429658480508221,0.788677824982233\n2023-01-02,0.4798740019423445,0.6612257367862646,0.16992499711913833,0.7357673657871692,1.3531547083955688,0.9953152636059095,0.7651973696398311\n2023-01-09,0.6808280004753656,0.6175449526615072,0.19975199359456833,0.5144932494481076,1.5048178785488866,0.6450615394403411,0.6616285113733624\n2023-01-16,0.6291907331395076,0.4621682197927031,0.3562743772002051,0.48387044048030103,2.5440878713149435,0.8081696949389408,0.5922671281436244\n2023-01-23,0.5355109738162422,0.4811731674536102,0.43524779925551155,0.640703393825953,2.3996488660272606,0.9945711450908093,0.7106346447495269\n2023-01-30,0.689444290410742,0.6684833841644553,0.7801679407454352,0.7151225888224345,2.054861963797679,1.0567235711173606,0.9776844773636473\n2023-02-06,0.7424808987644893,0.6903130486028395,0.7579154440907563,0.7979149460683205,1.0563512386232998,1.055641556652127,1.0683411287678508\n2023-02-13,0.7445988354164021,0.6808687213162335,0.7920120811943332,0.9056315417127724,0.8085058138480237,1.048238612658044,0.8170451865691949\n2023-02-20,0.9150777996931845,0.7089853166776244,0.8985261889108043,0.7239973701512165,0.9612973920666229,1.078643436335744,0.9500602673679597\n2023-02-27,0.8206012087675334,0.6852158432457562,0.8396398643821793,0.653057637573847,0.9081404710338026,1.188470217374049,0.7658381430790688\n2023-03-06,0.723337142313003,0.6551266485740133,0.8710422320620864,0.5421665952482979,0.9010915107365615,1.1422237299433415,0.8218052183021474\n2023-03-13,0.8466275819179703,0.6294838277292404,0.8921888868091992,0.6464379947229552,0.8215585999529051,1.1751749455087759,0.754901191259668\n2023-03-20,0.6289371103374088,0.5897308364082219,0.634969289671845,0.5567533804494929,0.723022914184586,1.1145130880362741,0.7734549408349046\n2023-03-27,0.6066094029113298,0.5902981009210343,0.5436256065270546,0.6349182217830311,0.7583140131503934,1.1714302002964538,0.7248299190452663\n2023-04-03,0.6221432786067534,0.5546586533489869,0.5532838989494686,0.5771413624667717,0.6769266331291478,1.155888632727671,0.7156813246306108\n2023-04-10,0.5922056171089926,0.5190736923473331,0.5058876578201494,0.5342437516104096,0.7807845916001029,1.142875547539294,0.726082195310487\n2023-04-17,0.6363642692061371,0.5279286052404423,0.5879904212959095,0.5106159329490714,0.6808885361846686,1.2183958455155515,0.662086152646674\n2023-04-24,0.5820126310772163,0.5489081863679695,0.5464430409914204,0.4656294685414681,0.7576114156339371,1.18451352478551,0.6588640967588179\n2023-05-01,0.6200528494539139,0.5641641776520171,0.6312290866626243,0.4715878042025048,0.7895304183790339,1.2412135911428508,0.7171506209436547\n2023-05-08,0.6750894239100651,0.5740311484029593,0.609104575986255,0.5334552806392606,0.8208337344757872,1.3160089164710325,0.7104738911805437\n2023-05-15,0.6127178389446009,0.5594592708066731,0.5309880018923971,0.49202323615409077,0.8181437446194655,1.2506417862987351,0.7293251743099344",
+    "report": "VERDICT: not identified (MCS size 4 of 7)\n  (see RESOLUTION below -- identification alone does not mean the edge is\n   powered at this sample size)\n\nLEADERBOARD\n  PSI-DICE        mean=0.6307  in MCS     periods won=12 (champion)\n  MOBS-GLEAM_FLUH mean=0.6319  in MCS     periods won=9\n  Flusight-ensemble mean=0.6682  in MCS     periods won=6\n  CMU-TimeSeries  mean=0.6776  in MCS     periods won=3\n  UMass-trends_ensemble mean=0.7742  excluded   periods won=1\n  SigSci-TSENS    mean=1.0631  excluded   periods won=0\n  SigSci-CREG     mean=1.1845  excluded   periods won=0\n\nRESOLUTION\n  observed edge 0.2% vs MDE@80% power 12.6% -- cannot determine at this sample size\n  MCB bound: the champion's true edge over the binding rival is at most 12.7% (one-sided 95% upper bound) -- an upper limit only; it does NOT establish that a real edge exists (see VERDICT/RESOLUTION above).\n  (RESOLUTION assumes no autocorrelation in the per-period loss differential;\n   see ?resolution_report's Assumption section -- this is NOT checked at runtime)\n\nPIVOT\n  k*=1 of 31 periods (2023-03-06) -- fragility read UNDETERMINED (not identified (MCS size > 1)); see VERDICT/RESOLUTION above before treating this as evidence either way",
+    "models": [
+      "CMU-TimeSeries",
+      "Flusight-ensemble",
+      "MOBS-GLEAM_FLUH",
+      "PSI-DICE",
+      "SigSci-CREG",
+      "SigSci-TSENS",
+      "UMass-trends_ensemble"
+    ],
+    "labels": [
+      "2022-10-17",
+      "2022-10-24",
+      "2022-10-31",
+      "2022-11-07",
+      "2022-11-14",
+      "2022-11-21",
+      "2022-11-28",
+      "2022-12-05",
+      "2022-12-12",
+      "2022-12-19",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-01-09",
+      "2023-01-16",
+      "2023-01-23",
+      "2023-01-30",
+      "2023-02-06",
+      "2023-02-13",
+      "2023-02-20",
+      "2023-02-27",
+      "2023-03-06",
+      "2023-03-13",
+      "2023-03-20",
+      "2023-03-27",
+      "2023-04-03",
+      "2023-04-10",
+      "2023-04-17",
+      "2023-04-24",
+      "2023-05-01",
+      "2023-05-08",
+      "2023-05-15"
+    ],
+    "kstar": 1,
+    "pooled_winner": "PSI-DICE",
+    "rival": "MOBS-GLEAM_FLUH",
+    "reversal": false,
+    "concentration": 8.925090569952156,
+    "mcs_size": 4,
+    "identified": false,
+    "curve": [
+      {
+        "n": 0,
+        "winner": "PSI-DICE",
+        "means": {
+          "CMU-TimeSeries": 0.6775872652434561,
+          "Flusight-ensemble": 0.668234614195598,
+          "MOBS-GLEAM_FLUH": 0.6318736566357643,
+          "PSI-DICE": 0.6306849973804914,
+          "SigSci-CREG": 1.1844777413541665,
+          "SigSci-TSENS": 1.0630765298601692,
+          "UMass-trends_ensemble": 0.7741772276108043
+        },
+        "deleted": []
+      },
+      {
+        "n": 1,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.676062269341138,
+          "Flusight-ensemble": 0.6686715463829843,
+          "MOBS-GLEAM_FLUH": 0.6239013707882202,
+          "PSI-DICE": 0.6336356107848978,
+          "SigSci-CREG": 1.19392394904142,
+          "SigSci-TSENS": 1.060438289857397,
+          "UMass-trends_ensemble": 0.7725896279210929
+        },
+        "deleted": [
+          "2023-03-06"
+        ]
+      },
+      {
+        "n": 2,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.6701807068384885,
+          "Flusight-ensemble": 0.6700228470262167,
+          "MOBS-GLEAM_FLUH": 0.6146500771323243,
+          "PSI-DICE": 0.6331941492697923,
+          "SigSci-CREG": 1.206764133492748,
+          "SigSci-TSENS": 1.0564818534556253,
+          "UMass-trends_ensemble": 0.7731995740128662
+        },
+        "deleted": [
+          "2023-03-06",
+          "2023-03-13"
+        ]
+      },
+      {
+        "n": 3,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.6648085460553084,
+          "Flusight-ensemble": 0.669480240018376,
+          "MOBS-GLEAM_FLUH": 0.6066147275876866,
+          "PSI-DICE": 0.632484738973219,
+          "SigSci-CREG": 1.2174292642948532,
+          "SigSci-TSENS": 1.0517679833156814,
+          "UMass-trends_ensemble": 0.773462482260502
+        },
+        "deleted": [
+          "2023-03-06",
+          "2023-03-13",
+          "2023-02-27"
+        ]
+      },
+      {
+        "n": 4,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.6555393144390907,
+          "Flusight-ensemble": 0.6680170890309965,
+          "MOBS-GLEAM_FLUH": 0.5958031919831268,
+          "PSI-DICE": 0.6290953822629228,
+          "SigSci-CREG": 1.2269156299329356,
+          "SigSci-TSENS": 1.0507725961667904,
+          "UMass-trends_ensemble": 0.7669218235528182
+        },
+        "deleted": [
+          "2023-03-06",
+          "2023-03-13",
+          "2023-02-27",
+          "2023-02-20"
+        ]
+      },
+      {
+        "n": 5,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.6569041784769822,
+          "Flusight-ensemble": 0.6720114317763419,
+          "MOBS-GLEAM_FLUH": 0.5944406575723769,
+          "PSI-DICE": 0.6351533660344774,
+          "SigSci-CREG": 1.2437381380696242,
+          "SigSci-TSENS": 1.043447942513865,
+          "UMass-trends_ensemble": 0.7688361005762475
+        },
+        "deleted": [
+          "2023-03-06",
+          "2023-03-13",
+          "2023-02-27",
+          "2023-02-20",
+          "2023-05-01"
+        ]
+      },
+      {
+        "n": 6,
+        "winner": "MOBS-GLEAM_FLUH",
+        "means": {
+          "CMU-TimeSeries": 0.6510497017504469,
+          "Flusight-ensemble": 0.663259390945649,
+          "MOBS-GLEAM_FLUH": 0.5855034400822862,
+          "PSI-DICE": 0.6338253112026356,
+          "SigSci-CREG": 1.2439631623654221,
+          "SigSci-TSENS": 1.045966994324661,
+          "UMass-trends_ensemble": 0.7712222187709434
+        },
+        "deleted": [
+          "2023-03-06",
+          "2023-03-13",
+          "2023-02-27",
+          "2023-02-20",
+          "2023-05-01",
+          "2022-10-17"
+        ]
+      }
+    ],
+    "T": 31
+  },
+  "helm": {
+    "title": "LLM leaderboard (real data)",
+    "unit": "scenario",
+    "real": true,
+    "blurb": "Stanford HELM Lite: the 8 top-ranked LLMs across 10 scenarios (loss = 1 − accuracy). The models are close — see how few scenarios decide the #1.",
+    "source": "Data: Stanford CRFM — HELM Lite, release v1.13.0 (loss = 1 − accuracy). Not affiliated with or endorsed by Stanford.",
+    "sourceUrl": "https://crfm.stanford.edu/helm/lite/v1.13.0/",
+    "csv": "scenario,GPT-4o (2024-05-13),GPT-4o (2024-08-06),DeepSeek v3,Claude 3.5 Sonnet (20240620),Amazon Nova Pro,GPT-4 (0613),GPT-4 Turbo (2024-04-09),Llama 3.1 Instruct Turbo (405B)\r\nNarrativeQA,0.1961,0.2046,0.2037,0.2537,0.2087,0.2322,0.2388,0.2506\r\nNQ-open,0.1968,0.2074,0.2347,0.2507,0.1710,0.2103,0.2048,0.2441\r\nNQ-closed,0.4987,0.5042,0.5330,0.4984,0.5948,0.5431,0.5179,0.5440\r\nOpenbookQA,0.0340,0.0320,0.0460,0.0280,0.0400,0.0400,0.0300,0.0600\r\nMMLU,0.2516,0.2619,0.1969,0.2006,0.2416,0.2652,0.2889,0.2409\r\nMATH,0.1711,0.1475,0.0879,0.1872,0.1786,0.1976,0.1671,0.1730\r\nGSM8K,0.0950,0.0910,0.0600,0.0510,0.1300,0.0680,0.1760,0.0510\r\nLegalBench,0.2668,0.2791,0.2822,0.2934,0.2638,0.2872,0.2727,0.2929\r\nMedQA,0.1431,0.1372,0.1909,0.1750,0.1889,0.1849,0.2167,0.1948\r\nWMT2014,0.7693,0.7749,0.7908,0.7710,0.7711,0.7895,0.7825,0.7619",
+    "report": "VERDICT: not identified (MCS size 4 of 8)\n  (see RESOLUTION below -- identification alone does not mean the edge is\n   powered at this sample size)\n\nLEADERBOARD\n  GPT-4o (2024-05-13) mean=0.2622  in MCS     periods won=1 (champion)\n  DeepSeek v3     mean=0.2626  in MCS     periods won=2\n  GPT-4o (2024-08-06) mean=0.2640  in MCS     periods won=1\n  Claude 3.5 Sonnet (20240620) mean=0.2709  in MCS     periods won=2\n  Amazon Nova Pro mean=0.2788  excluded   periods won=2\n  Llama 3.1 Instruct Turbo (405B) mean=0.2813  excluded   periods won=1\n  GPT-4 (0613)    mean=0.2818  excluded   periods won=0\n  GPT-4 Turbo (2024-04-09) mean=0.2895  excluded   periods won=0\n\nRESOLUTION\n  observed edge 0.1% vs MDE@80% power 14.2% -- cannot determine at this sample size\n  MCB bound: the champion's true edge over the binding rival is at most 16.0% (one-sided 95% upper bound) -- an upper limit only; it does NOT establish that a real edge exists (see VERDICT/RESOLUTION above).\n  (RESOLUTION assumes no autocorrelation in the per-period loss differential;\n   see ?resolution_report's Assumption section -- this is NOT checked at runtime)\n\nPIVOT\n  k*=1 of 10 periods (MedQA) -- fragility read UNDETERMINED (not identified (MCS size > 1)); see VERDICT/RESOLUTION above before treating this as evidence either way",
+    "models": [
+      "GPT-4o (2024-05-13)",
+      "GPT-4o (2024-08-06)",
+      "DeepSeek v3",
+      "Claude 3.5 Sonnet (20240620)",
+      "Amazon Nova Pro",
+      "GPT-4 (0613)",
+      "GPT-4 Turbo (2024-04-09)",
+      "Llama 3.1 Instruct Turbo (405B)"
+    ],
+    "labels": [
+      "NarrativeQA",
+      "NQ-open",
+      "NQ-closed",
+      "OpenbookQA",
+      "MMLU",
+      "MATH",
+      "GSM8K",
+      "LegalBench",
+      "MedQA",
+      "WMT2014"
+    ],
+    "kstar": 1,
+    "pooled_winner": "GPT-4o (2024-05-13)",
+    "rival": "DeepSeek v3",
+    "reversal": true,
+    "concentration": 13.27777777777775,
+    "mcs_size": 4,
+    "identified": false,
+    "curve": [
+      {
+        "n": 0,
+        "winner": "GPT-4o (2024-05-13)",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.26225,
+          "GPT-4o (2024-08-06)": 0.26398,
+          "DeepSeek v3": 0.26261,
+          "Claude 3.5 Sonnet (20240620)": 0.27090000000000003,
+          "Amazon Nova Pro": 0.27885,
+          "GPT-4 (0613)": 0.2818,
+          "GPT-4 Turbo (2024-04-09)": 0.28953999999999996,
+          "Llama 3.1 Instruct Turbo (405B)": 0.28132
+        },
+        "deleted": []
+      },
+      {
+        "n": 1,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.2754888888888889,
+          "GPT-4o (2024-08-06)": 0.2780666666666667,
+          "DeepSeek v3": 0.2705777777777778,
+          "Claude 3.5 Sonnet (20240620)": 0.28155555555555556,
+          "Amazon Nova Pro": 0.28884444444444446,
+          "GPT-4 (0613)": 0.2925666666666667,
+          "GPT-4 Turbo (2024-04-09)": 0.29763333333333336,
+          "Llama 3.1 Instruct Turbo (405B)": 0.2909333333333334
+        },
+        "deleted": [
+          "MedQA"
+        ]
+      },
+      {
+        "n": 2,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.285325,
+          "GPT-4o (2024-08-06)": 0.2869,
+          "DeepSeek v3": 0.2750625,
+          "Claude 3.5 Sonnet (20240620)": 0.2854125,
+          "Amazon Nova Pro": 0.303575,
+          "GPT-4 (0613)": 0.30285,
+          "GPT-4 Turbo (2024-04-09)": 0.3092375,
+          "Llama 3.1 Instruct Turbo (405B)": 0.2967875
+        },
+        "deleted": [
+          "MedQA",
+          "NQ-open"
+        ]
+      },
+      {
+        "n": 3,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.25484285714285715,
+          "GPT-4o (2024-08-06)": 0.25585714285714284,
+          "DeepSeek v3": 0.2382142857142857,
+          "Claude 3.5 Sonnet (20240620)": 0.25498571428571426,
+          "Amazon Nova Pro": 0.2619714285714286,
+          "GPT-4 (0613)": 0.2685285714285714,
+          "GPT-4 Turbo (2024-04-09)": 0.2794285714285714,
+          "Llama 3.1 Instruct Turbo (405B)": 0.2614714285714286
+        },
+        "deleted": [
+          "MedQA",
+          "NQ-open",
+          "NQ-closed"
+        ]
+      },
+      {
+        "n": 4,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.1691,
+          "GPT-4o (2024-08-06)": 0.16935,
+          "DeepSeek v3": 0.14611666666666667,
+          "Claude 3.5 Sonnet (20240620)": 0.16898333333333335,
+          "Amazon Nova Pro": 0.17711666666666667,
+          "GPT-4 (0613)": 0.18169999999999997,
+          "GPT-4 Turbo (2024-04-09)": 0.19558333333333333,
+          "Llama 3.1 Instruct Turbo (405B)": 0.17806666666666668
+        },
+        "deleted": [
+          "MedQA",
+          "NQ-open",
+          "NQ-closed",
+          "WMT2014"
+        ]
+      },
+      {
+        "n": 5,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.14956,
+          "GPT-4o (2024-08-06)": 0.1474,
+          "DeepSeek v3": 0.1189,
+          "Claude 3.5 Sonnet (20240620)": 0.1441,
+          "Amazon Nova Pro": 0.15978,
+          "GPT-4 (0613)": 0.1606,
+          "GPT-4 Turbo (2024-04-09)": 0.18016000000000001,
+          "Llama 3.1 Instruct Turbo (405B)": 0.1551
+        },
+        "deleted": [
+          "MedQA",
+          "NQ-open",
+          "NQ-closed",
+          "WMT2014",
+          "LegalBench"
+        ]
+      },
+      {
+        "n": 6,
+        "winner": "DeepSeek v3",
+        "means": {
+          "GPT-4o (2024-05-13)": 0.17845,
+          "GPT-4o (2024-08-06)": 0.17625,
+          "DeepSeek v3": 0.137125,
+          "Claude 3.5 Sonnet (20240620)": 0.173125,
+          "Amazon Nova Pro": 0.189725,
+          "GPT-4 (0613)": 0.19074999999999998,
+          "GPT-4 Turbo (2024-04-09)": 0.2177,
+          "Llama 3.1 Instruct Turbo (405B)": 0.178875
+        },
+        "deleted": [
+          "MedQA",
+          "NQ-open",
+          "NQ-closed",
+          "WMT2014",
+          "LegalBench",
+          "OpenbookQA"
+        ]
+      }
+    ],
+    "T": 10
+  },
+  "llm": {
+    "title": "LLM benchmark",
+    "unit": "task group",
+    "blurb": "Average error across 10 task groups. The #1 model's lead rests on a single group.",
+    "csv": "group,Model-X,Model-Y,Model-Z\nreasoning,0.312,0.305,0.351\ncoding,0.288,0.301,0.330\nmath,0.402,0.118,0.372\nretrieval,0.265,0.271,0.299\nsummarize,0.333,0.340,0.358\ntranslate,0.299,0.308,0.321\nsafety,0.281,0.289,0.312\nlongctx,0.356,0.361,0.377\ntooluse,0.318,0.325,0.344\nvision,0.301,0.309,0.330",
+    "report": "VERDICT: not identified (MCS size 2 of 3)\n  (see RESOLUTION below -- identification alone does not mean the edge is\n   powered at this sample size)\n\nLEADERBOARD\n  Model-Y         mean=0.2927  in MCS     periods won=2 (champion)\n  Model-X         mean=0.3155  in MCS     periods won=8\n  Model-Z         mean=0.3394  excluded   periods won=0\n\nRESOLUTION\n  observed edge 7.8% vs MDE@80% power 27.0% -- cannot determine at this sample size\n  MCB bound: the champion's true edge over the binding rival is at most 30.3% (one-sided 95% upper bound) -- an upper limit only; it does NOT establish that a real edge exists (see VERDICT/RESOLUTION above).\n  (RESOLUTION assumes no autocorrelation in the per-period loss differential;\n   see ?resolution_report's Assumption section -- this is NOT checked at runtime)\n\nPIVOT\n  k*=1 of 10 periods (math) -- fragility read UNDETERMINED (not identified (MCS size > 1)); see VERDICT/RESOLUTION above before treating this as evidence either way",
+    "models": [
+      "Model-X",
+      "Model-Y",
+      "Model-Z"
+    ],
+    "labels": [
+      "reasoning",
+      "coding",
+      "math",
+      "retrieval",
+      "summarize",
+      "translate",
+      "safety",
+      "longctx",
+      "tooluse",
+      "vision"
+    ],
+    "kstar": 1,
+    "pooled_winner": "Model-Y",
+    "rival": "Model-X",
+    "reversal": true,
+    "concentration": 1.2456140350877192,
+    "mcs_size": 2,
+    "identified": false,
+    "curve": [
+      {
+        "n": 0,
+        "winner": "Model-Y",
+        "means": {
+          "Model-X": 0.3155,
+          "Model-Y": 0.29270000000000007,
+          "Model-Z": 0.33940000000000003
+        },
+        "deleted": []
+      },
+      {
+        "n": 1,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.3058888888888889,
+          "Model-Y": 0.3121111111111111,
+          "Model-Z": 0.3357777777777778
+        },
+        "deleted": [
+          "math"
+        ]
+      },
+      {
+        "n": 2,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.305125,
+          "Model-Y": 0.313,
+          "Model-Z": 0.33387500000000003
+        },
+        "deleted": [
+          "math",
+          "reasoning"
+        ]
+      },
+      {
+        "n": 3,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.2978571428571429,
+          "Model-Y": 0.30614285714285716,
+          "Model-Z": 0.32771428571428574
+        },
+        "deleted": [
+          "math",
+          "reasoning",
+          "longctx"
+        ]
+      },
+      {
+        "n": 4,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.30333333333333334,
+          "Model-Y": 0.312,
+          "Model-Z": 0.3325
+        },
+        "deleted": [
+          "math",
+          "reasoning",
+          "longctx",
+          "retrieval"
+        ]
+      },
+      {
+        "n": 5,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.2974,
+          "Model-Y": 0.30639999999999995,
+          "Model-Z": 0.3274
+        },
+        "deleted": [
+          "math",
+          "reasoning",
+          "longctx",
+          "retrieval",
+          "summarize"
+        ]
+      },
+      {
+        "n": 6,
+        "winner": "Model-X",
+        "means": {
+          "Model-X": 0.29225,
+          "Model-Y": 0.30174999999999996,
+          "Model-Z": 0.32325000000000004
+        },
+        "deleted": [
+          "math",
+          "reasoning",
+          "longctx",
+          "retrieval",
+          "summarize",
+          "tooluse"
+        ]
+      }
+    ],
+    "T": 10
+  }
+}

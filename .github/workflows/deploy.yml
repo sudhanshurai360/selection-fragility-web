@@ -1,0 +1,72 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp -r index.html css js data .nojekyll CNAME _site/
+
+      # --- Optional: serve a pinned, self-hosted Pyodide instead of the CDN. ---
+      # Enable by setting the repo variable SELF_HOST_PYODIDE = true
+      # (Settings → Secrets and variables → Actions → Variables).
+      # Default (CDN) works out of the box; flip this on once verified.
+      - name: Self-host pinned Pyodide
+        if: vars.SELF_HOST_PYODIDE == 'true'
+        run: bash scripts/fetch-pyodide.sh _site/pyodide
+
+      - name: Point the engine at the self-hosted copy
+        if: vars.SELF_HOST_PYODIDE == 'true'
+        run: |
+          sed -i 's#<script type="module" src="js/demo.js"></script>#<script>window.SF_PYODIDE_BASE="./pyodide/";</script>\n<script type="module" src="js/demo.js"></script>#' _site/index.html
+
+      # --- API docs: quartodoc renders the real package API to /docs/. ---
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Build API docs
+        run: |
+          python -m pip install --upgrade pip
+          # griffe<2 pin: quartodoc 0.11.1 (latest) still calls griffe's
+          # parse_numpy(allow_section_blank_line=...), removed in griffe 2.x.
+          pip install selection-fragility quartodoc "griffe<2" jupyter
+          cd docs
+          quartodoc build
+          quarto render --output-dir _build
+          mkdir -p ../_site/docs
+          cp -r _build/. ../_site/docs/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

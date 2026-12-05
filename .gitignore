@@ -1,0 +1,13 @@
+# build + local artifacts
+_site/
+_shots/
+pyodide/
+docs/reference/
+docs/_build/
+docs/.quarto/
+docs/.gitignore
+docs/objects.json
+.DS_Store
+
+# local dev servers / scratch
+*.log

@@ -1,0 +1,70 @@
+/*-- scss:defaults --*/
+// selection-fragility — docs brand theme (dark).
+// Mirrors the [data-theme="dark"] block of ../css/tokens.css.
+
+// Brand + semantic
+$primary:        #5b8cff;
+$link-color:     #5b8cff;
+$link-hover-color: #7aa2ff;
+$success:        #3ddc97;  // "robust"
+$warning:        #ffb061;  // "fragile"
+$danger:         #ff6b6b;
+
+// Surfaces
+$body-bg:        #0d0f14;
+$body-color:     #e9ebf0;
+$border-color:   #262b37;
+
+// Type
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+$headings-font-family:   "Space Grotesk", "Inter", system-ui, sans-serif;
+$headings-font-weight:   600;
+$font-size-root:         16px;
+
+// Shape
+$border-radius:    .625rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .875rem;
+
+// Code
+$code-color:       #e9ebf0;
+$code-bg:          #1d212c;
+$code-block-bg:    #151821;
+$code-block-border-left: #5b8cff;
+
+// Navbar
+$navbar-bg: #0d0f14;
+$navbar-fg: #aab2c0;
+$navbar-hl: #5b8cff;
+
+/*-- scss:rules --*/
+pre, code, kbd, .sourceCode { font-family: var(--bs-font-monospace); }
+
+// Wrap long lines in output/code blocks instead of clipping at the edge.
+pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+h1, h2, h3, .title { letter-spacing: -0.01em; }
+.title { font-weight: 700; }
+
+div.sourceCode {
+  border: 1px solid #262b37;
+  border-left: 3px solid #5b8cff;
+  border-radius: .625rem;
+}
+
+.navbar-brand, .navbar .quarto-navbar-tools { font-family: "Space Grotesk", sans-serif; }
+.navbar { border-bottom: 1px solid #262b37; }
+
+.sidebar-item .sidebar-link.active,
+.sidebar nav[role="doc-toc"] a.active { color: #5b8cff; font-weight: 600; }
+
+:not(pre) > code {
+  background: #1d212c;
+  padding: .12em .38em;
+  border-radius: .375rem;
+  font-size: .88em;
+}
+
+table { font-size: .95rem; }
+thead th { border-bottom: 2px solid #343b4a; }

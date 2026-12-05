@@ -1,0 +1,53 @@
+project:
+  type: website
+  title: "selection-fragility — docs"
+
+website:
+  title: "selection-fragility"
+  description: "Is your leaderboard winner real? Stress-test a model ranking by deleting its luckiest periods."
+  navbar:
+    background: light
+    left:
+      - text: "← Live demo"
+        href: ../index.html
+      - text: "API reference"
+        href: reference/index.qmd
+    right:
+      - icon: github
+        href: https://github.com/sudhanshurai360/selection-fragility
+        aria-label: GitHub
+
+format:
+  html:
+    theme:
+      light: [cosmo, theme-light.scss]
+      dark: [darkly, theme-dark.scss]
+    include-in-header: _fonts.html
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    code-block-bg: true
+    highlight-style: github
+    link-external-newwindow: true
+    link-external-icon: false
+    grid:
+      sidebar-width: 270px
+      body-width: 860px
+
+# quartodoc generates API pages from the installed package before `quarto render`.
+quartodoc:
+  package: selection_fragility
+  title: "API reference"
+  dir: reference
+  sidebar: reference/_sidebar.yml
+  render_interlinks: true
+  sections:
+    - title: "Core API"
+      desc: "Build a loss panel, score it, and measure fragility."
+      contents:
+        - LossPanel
+        - report
+        - fragility
+
+metadata-files:
+  - reference/_sidebar.yml

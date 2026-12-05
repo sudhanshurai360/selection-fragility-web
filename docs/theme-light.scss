@@ -1,0 +1,78 @@
+/*-- scss:defaults --*/
+// selection-fragility — docs brand theme (light).
+// Values mirror ../css/tokens.css so the docs read as the same product as the site.
+
+// Brand + semantic
+$primary:        #2f6bff;
+$link-color:     #2f6bff;
+$link-hover-color: #1d54d9;
+$success:        #0f9d6b;  // "robust"
+$warning:        #b4420a;  // "fragile" (amber-brown, not error-red)
+$danger:         #d1363b;
+
+// Surfaces
+$body-bg:        #ffffff;
+$body-color:     #0f1117;
+$border-color:   #e3e6ec;
+
+// Type
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+$headings-font-family:   "Space Grotesk", "Inter", system-ui, sans-serif;
+$headings-font-weight:   600;
+$font-size-root:         16px;
+
+// Shape
+$border-radius:    .625rem;  // 10px
+$border-radius-sm: .375rem;  // 6px
+$border-radius-lg: .875rem;  // 14px
+
+// Code
+$code-color:       #0f1117;
+$code-bg:          #eef0f4;
+$code-block-bg:    #f7f8fa;
+$code-block-border-left: #2f6bff;
+
+// Navbar
+$navbar-bg: #ffffff;
+$navbar-fg: #434a58;
+$navbar-hl: #2f6bff;
+
+/*-- scss:rules --*/
+// Monospace everywhere code appears.
+pre, code, kbd, .sourceCode { font-family: var(--bs-font-monospace); }
+
+// Wrap long lines in output/code blocks instead of clipping at the edge.
+// (Plain fenced output blocks don't honour Quarto's `code-overflow: wrap`.)
+pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+// Headings a touch tighter, in the display face.
+h1, h2, h3, .title { letter-spacing: -0.01em; }
+.title { font-weight: 700; }
+
+// Code blocks: soft surface with an accent rule, matching the site's panels.
+div.sourceCode {
+  border: 1px solid #e3e6ec;
+  border-left: 3px solid #2f6bff;
+  border-radius: .625rem;
+}
+
+// Navbar brand reads as the product wordmark.
+.navbar-brand, .navbar .quarto-navbar-tools { font-family: "Space Grotesk", sans-serif; }
+.navbar { border-bottom: 1px solid #e3e6ec; }
+
+// Sidebar active item in brand accent.
+.sidebar-item .sidebar-link.active,
+.sidebar nav[role="doc-toc"] a.active { color: #2f6bff; font-weight: 600; }
+
+// Inline code pills.
+:not(pre) > code {
+  background: #eef0f4;
+  padding: .12em .38em;
+  border-radius: .375rem;
+  font-size: .88em;
+}
+
+// Tables: lighter, matching the site.
+table { font-size: .95rem; }
+thead th { border-bottom: 2px solid #cfd4dd; }
