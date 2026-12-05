@@ -53,7 +53,7 @@
   .brand { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
   .brand .crown { color: var(--accent); }
   .nav-spacer { flex: 1; }
-  .nav a.navlink { color: var(--text-2); font-size: 14px; }
+  .nav a.navlink { color: var(--text-2); font-size: 14px; white-space: nowrap; }
   .nav a.navlink:hover { color: var(--ink); text-decoration: none; }
   .nav-dd { position: relative; display: inline-flex; }
   .nav-dd-btn { background: none; border: none; cursor: pointer; font: inherit; font-size: 14px; color: var(--text-2); padding: 0; }
@@ -81,8 +81,8 @@
   }
   @media (max-width: 960px){
     .hero-grid { grid-template-columns: 1fr; gap: var(--s6); }
-    .hero-copy { order: 2; }
-    .hero-demo { order: 1; }
+    .hero-copy { order: 1; }
+    .hero-demo { order: 2; }
   }
   h1.title { font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: var(--s4); }
   h1.title .accent { color: var(--accent); }
@@ -333,6 +333,23 @@
   pre.report { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
     padding: var(--s4); overflow: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5;
     max-height: 420px; white-space: pre; }
+
+  /* ---- mobile refinements ---- */
+  @media (max-width: 600px){
+    /* nav: the brand + 3 links + dropdown + toggle don't fit a phone row, so drop the
+       in-page anchor links (the hero CTAs + footer still reach them) and keep the brand,
+       GitHub dropdown and theme toggle. */
+    .nav-in { gap: var(--s3); }
+    .nav a.navlink { display: none; }
+
+    /* leaderboard: a fixed 180px name column collapses the bars to nothing on a phone —
+       shrink the name/value columns so the bar track gets real width. */
+    .board { padding-left: 20px; }
+    .bar-row { grid-template-columns: minmax(0, 5.5rem) 1fr 3.25rem; gap: var(--s2); }
+    .bar-name { font-size: 13px; }
+    .bar-val { font-size: 12px; }
+    .win-pill { display: none; }  /* winner is already shown by colour + crown */
+  }
 }
 
 @layer utils {
