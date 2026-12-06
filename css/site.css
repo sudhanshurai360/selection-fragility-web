@@ -334,7 +334,11 @@
     padding: var(--s4); overflow: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5;
     max-height: 420px; white-space: pre; }
 
-  /* ---- mobile refinements ---- */
+  /* Hide the result board when the pasted/uploaded input failed to parse,
+   so a stale previous result never reads as the failed input's output. */
+.board-stale { display: none; }
+
+/* ---- mobile refinements ---- */
   @media (max-width: 600px){
     /* nav: the brand + 3 links + dropdown + toggle don't fit a phone row, so drop the
        in-page anchor links (the hero CTAs + footer still reach them) and keep the brand,

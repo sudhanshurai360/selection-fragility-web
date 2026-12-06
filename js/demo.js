@@ -53,6 +53,7 @@ function makeBoard(root, opts = {}) {
   }
 
   function render(animate) {
+    root.classList.remove("board-stale");
     if (!st.data) return;
     const d = st.data, step = d.curve[st.N];
     const board = q(".board");
@@ -431,6 +432,8 @@ async function runUserCsv(source = "paste") {
   } catch (e) {
     errEl.textContent = e.message || "Couldn't read this as a leaderboard.";
     errEl.classList.remove("hidden");
+    // Don't leave the previous result on screen masquerading as the failed input's.
+    document.querySelector("#demo-data")?.classList.add("board-stale");
   } finally {
     btn.disabled = false; btn.textContent = "Analyze";
   }
