@@ -9,12 +9,25 @@
 <meta property="og:description" content="Delete the luckiest periods and watch the winner flip. The real statistics, live in your browser."/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 
 <!-- no-flash theme: apply saved/preferred theme before first paint -->
 <script>
 (function(){try{var t=localStorage.getItem("sf-theme");
 if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
 document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+</script>
+<!-- Privacy-friendly, cookieless analytics (GoatCounter). Disabled until an
+     endpoint is set: leave SF_GOATCOUNTER empty and nothing loads or is sent.
+     To enable, set it to your endpoint, e.g. "https://CODE.goatcounter.com/count". -->
+<script>
+  window.SF_GOATCOUNTER = "";
+  if (window.SF_GOATCOUNTER) {
+    var gc = document.createElement("script");
+    gc.async = true; gc.src = "//gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", window.SF_GOATCOUNTER);
+    document.head.appendChild(gc);
+  }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>

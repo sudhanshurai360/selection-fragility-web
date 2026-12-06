@@ -23,7 +23,7 @@ jobs:
       - name: Assemble static site
         run: |
           mkdir -p _site
-          cp -r index.html css js data .nojekyll CNAME _site/
+          cp -r index.html favicon.svg css js data .nojekyll CNAME _site/
 
       # --- Optional: serve a pinned, self-hosted Pyodide instead of the CDN. ---
       # Enable by setting the repo variable SELF_HOST_PYODIDE = true

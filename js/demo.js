@@ -401,13 +401,23 @@ function wireEngine() {
   });
 }
 
+// Count a genuine demonstrated-use event (a live engine run on the user's own
+// data), not a pageview. No-op unless GoatCounter is configured in index.html.
+function track(event, engine) {
+  try {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({ path: engine ? `${event}-${engine}` : event, title: event, event: true });
+    }
+  } catch (e) { /* analytics must never break the demo */ }
+}
+
 // ---------- the "See it on your data" controls drive the data board ----------
 function markCards(key) {
   document.querySelectorAll(".ex-card").forEach((c) =>
     c.setAttribute("aria-pressed", String(c.dataset.key === key)));
 }
 
-async function runUserCsv() {
+async function runUserCsv(source = "paste") {
   const csv = document.querySelector("#csv").value;
   const errEl = document.querySelector("#csv-error");
   errEl.classList.add("hidden");
@@ -417,6 +427,7 @@ async function runUserCsv() {
     const res = await engine.analyze(csv);
     dataBoard.setUserData(res);
     markCards("custom");
+    track("report_generated", source); // source = "paste" | "upload"
   } catch (e) {
     errEl.textContent = e.message || "Couldn't read this as a leaderboard.";
     errEl.classList.remove("hidden");
@@ -433,7 +444,7 @@ function readCsvFile(file) {
     errEl.classList.remove("hidden"); return;
   }
   const reader = new FileReader();
-  reader.onload = () => { document.querySelector("#csv").value = String(reader.result || ""); runUserCsv(); };
+  reader.onload = () => { document.querySelector("#csv").value = String(reader.result || ""); runUserCsv("upload"); };
   reader.onerror = () => { errEl.textContent = "Couldn't read that file."; errEl.classList.remove("hidden"); };
   reader.readAsText(file);
 }
@@ -457,9 +468,10 @@ function wirePopovers() {
 
 function wireControls() {
   document.querySelectorAll(".ex-card").forEach((c) => {
-    c.addEventListener("click", () => dataBoard.load(c.dataset.key, true));
+    const open = () => { track("example_explored", c.dataset.key); dataBoard.load(c.dataset.key, true); };
+    c.addEventListener("click", open);
     c.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); dataBoard.load(c.dataset.key, true); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
     });
   });
   wirePopovers();
@@ -474,7 +486,7 @@ function wireControls() {
       ta.addEventListener(ev, (e) => { e.preventDefault(); ta.classList.remove("drag"); }));
     ta.addEventListener("drop", (e) => { const f = e.dataTransfer?.files?.[0]; if (f) readCsvFile(f); });
   }
-  document.querySelector("#run")?.addEventListener("click", runUserCsv);
+  document.querySelector("#run")?.addEventListener("click", () => runUserCsv("paste"));
   // example filter (All / Real data)
   document.querySelectorAll(".ex-filter button").forEach((b) =>
     b.addEventListener("click", () => applyExFilter(b.dataset.filter)));
