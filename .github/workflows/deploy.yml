@@ -57,6 +57,17 @@ jobs:
           mkdir -p ../_site/docs
           cp -r _build/. ../_site/docs/
 
+      # --- Case studies: the notebook's outputs are pre-executed and baked in
+      # (execute.enabled: false in cases/_quarto.yml), so this just renders the
+      # already-run notebook to HTML, no package install or re-execution needed. ---
+      - name: Build cases/ page
+        run: |
+          cd cases
+          quarto render leaderboard-fragility-examples.ipynb --output index.html
+          mkdir -p ../_site/cases
+          cp index.html ../_site/cases/
+          cp -r leaderboard-fragility-examples_files ../_site/cases/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

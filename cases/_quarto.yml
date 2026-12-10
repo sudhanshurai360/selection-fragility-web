@@ -1,0 +1,22 @@
+project:
+  type: default
+
+execute:
+  enabled: false
+
+format:
+  html:
+    theme:
+      light: [cosmo, ../docs/theme-light.scss]
+      dark: [darkly, ../docs/theme-dark.scss]
+    include-in-header: ../docs/_fonts.html
+    toc: true
+    code-copy: true
+    code-overflow: wrap
+    code-block-bg: true
+    highlight-style: github
+    link-external-newwindow: true
+    link-external-icon: false
+    grid:
+      sidebar-width: 270px
+      body-width: 860px

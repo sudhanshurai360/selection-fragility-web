@@ -29,6 +29,8 @@ md(r"""
 # selection-fragility: is your leaderboard's #1 real, or a coin flip?
 
 [![selectionfragility.org](https://img.shields.io/badge/live%20demo-selectionfragility.org-2f6bff)](https://selectionfragility.org)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sudhanshurai360/selection-fragility-web/blob/main/cases/leaderboard-fragility-examples.ipynb)
+[![Source on GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github&logoColor=white)](https://github.com/sudhanshurai360/selection-fragility-web/blob/main/cases/leaderboard-fragility-examples.ipynb)
 
 A leaderboard's #1 is usually computed on a finite, somewhat arbitrary sample of evaluation
 periods (weeks, benchmarks, jurisdictions). `selection-fragility` checks whether that #1 is
@@ -104,7 +106,11 @@ def embed_csv(varname, path):
         raise ValueError(f"embed_csv({path}): source CSV ends with a trailing backslash.")
     return f'{varname} = """\\\n{txt}"""\n'
 
-csv_block = "import io\nimport pandas as pd\n\n"
+csv_block = (
+    '#| code-fold: true\n'
+    '#| code-summary: "Show the raw embedded CSV data (4 datasets, ~100 rows total)"\n'
+    "import io\nimport pandas as pd\n\n"
+)
 csv_block += embed_csv("_FLUSIGHT_2223_CSV", SRC / "flusight_relwis_2022-2023.csv")
 csv_block += embed_csv("_FLUSIGHT_2324_CSV", SRC / "flusight2324_table2_by_jurisdiction.csv")
 csv_block += embed_csv("_HELM_CSV", SRC / "helm_lite_top8_loss.csv")

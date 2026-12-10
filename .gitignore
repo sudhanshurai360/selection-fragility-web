@@ -7,7 +7,12 @@ docs/_build/
 docs/.quarto/
 docs/.gitignore
 docs/objects.json
+cases/index.html
+cases/leaderboard-fragility-examples_files/
+cases/.quarto/
+cases/.gitignore
 .DS_Store
 
 # local dev servers / scratch
 *.log
+__pycache__/
