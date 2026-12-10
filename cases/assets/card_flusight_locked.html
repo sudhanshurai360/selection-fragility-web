@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Robustness report card — FluSight</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#f7f8fa;--card:#fff;--ink:#0f1117;--t2:#5b616e;--line:#e3e6eb;
+        --accent:#2f6bff;--amber:#b8780a;--amber-bg:#fdf5e6;--green:#0f9d6b;--mono:'JetBrains Mono',monospace}
+  *{box-sizing:border-box}
+  body{background:var(--bg);margin:0;padding:28px;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+  .card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);
+        border-radius:14px;padding:24px 26px;box-shadow:0 1px 2px rgba(16,17,23,.04)}
+  .config{font-family:var(--mono);font-size:12px;color:var(--t2);letter-spacing:.2px;margin-bottom:18px}
+  .config b{color:var(--ink);font-weight:600}
+  .verdict{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;
+           font-weight:700;font-size:28px;color:var(--amber);letter-spacing:-.5px}
+  .verdict .chip{font-size:13px;font-weight:700;background:var(--amber-bg);color:var(--amber);
+           border:1px solid #f0dcb4;border-radius:999px;padding:2px 10px;font-family:var(--mono)}
+  .meter{margin:14px 0 4px;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--t2);font-family:var(--mono)}
+  .track{position:relative;flex:1;height:8px;border-radius:999px;
+         background:linear-gradient(90deg,var(--amber),#e6c200 45%,var(--green))}
+  .mark{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--ink);
+        border:3px solid #fff;box-shadow:0 0 0 1px var(--ink);transform:translateX(-50%)}
+  .caveat{margin:10px 0 0;font-size:12.5px;color:var(--amber);background:var(--amber-bg);
+          border:1px solid #f0dcb4;border-radius:8px;padding:7px 11px}
+  .tiles{display:flex;gap:14px;margin:20px 0 6px}
+  .tile{flex:1;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .tile .lbl{font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--t2)}
+  .tile .sub{font-size:11px;color:var(--t2);margin-top:1px}
+  .mcsval{font-family:'Space Grotesk';font-weight:700;font-size:22px;margin-top:8px}
+  .dots{font-family:var(--mono);font-size:18px;letter-spacing:3px;margin:6px 0 4px;color:var(--accent)}
+  .gloss{font-size:12.5px;color:var(--ink);line-height:1.45;margin-top:4px}
+  .gloss .mut{color:var(--t2)}
+  .kbig{font-family:var(--mono);font-weight:700;font-size:54px;line-height:1;color:var(--amber);margin:4px 0 2px}
+  .kof{font-size:12.5px;color:var(--ink);line-height:1.45}
+  .flip{color:var(--amber);font-weight:600}
+  .band{margin:18px 0 2px}
+  .nominal{font-size:13px;color:var(--ink);margin:16px 0 0;line-height:1.5}
+  .nominal .mut{color:var(--t2)}
+  .artifacts{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:9px}
+  .badge{display:inline-flex;font-family:var(--mono);font-size:12px;border-radius:5px;overflow:hidden;border:1px solid var(--line);width:fit-content}
+  .badge .k{background:#55595f;color:#fff;padding:3px 8px}
+  .badge .v{background:var(--amber);color:#fff;padding:3px 8px}
+  .cfgtag{font-family:var(--mono);font-size:11px;color:var(--t2);margin-left:8px}
+  .line{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;
+        padding:9px 12px;font-family:var(--mono);line-height:1.5;color:var(--ink)}
+  .details{font-size:11.5px;color:var(--t2);font-family:var(--mono)}
+  .u{color:var(--accent)}
+</style></head>
+<body>
+<div class="card">
+  <div class="config">ROBUSTNESS · <b>CDC FluSight 2022-23</b> · relative WIS (lower=better) · 7 models × 31 weeks · delete-unit: week</div>
+
+  <div class="verdict">⚠ TOO CLOSE TO CALL <span class="chip">MCS=4/7 · k*=1/31</span></div>
+  <div class="meter"><span>TOO CLOSE</span><span class="track"><span class="mark" style="left:8%"></span></span><span>CLEAR WINNER</span></div>
+  <div class="caveat">Small sample (T/K ≈ 4.4): low statistical power → the tied set is an <b>upper bound</b> on how many models are truly indistinguishable.</div>
+
+  <div class="tiles">
+    <div class="tile">
+      <div class="lbl">Model Confidence Set</div><div class="sub">the inference gate</div>
+      <div class="mcsval">4 of 7 tied</div>
+      <div class="dots">●●●●○○○</div>
+      <div class="gloss">Winner <b>not uniquely determined</b>. <span class="mut">Equivalence test: fail to reject equal skill (p = 0.44, α = 0.10, block-bootstrap).</span></div>
+    </div>
+    <div class="tile">
+      <div class="lbl">Breakdown point k*</div><div class="sub">robustness of the crown</div>
+      <div class="kbig">1</div>
+      <div class="kof">of 31 weeks flips the #1 → <span class="flip">MOBS-GLEAM_FLUH</span>.<br><b>16 of 31</b> weeks each flip it on their own.</div>
+    </div>
+  </div>
+
+  <div class="band">
+    <svg width="100%" viewBox="0 0 700 88" font-family="JetBrains Mono" font-size="10">
+      <text x="60" y="13" fill="#5b616e">◄ worse</text>
+      <text x="660" y="13" text-anchor="end" fill="#5b616e">better ►</text>
+      <line x1="60" y1="52" x2="660" y2="52" stroke="#e3e6eb" stroke-width="2"/>
+      <!-- MCS tie band over the 4 best — now on the RIGHT (= better), matching the meter's green-right -->
+      <rect x="564" y="42" width="84" height="20" rx="5" fill="#2f6bff" opacity="0.10" stroke="#2f6bff" stroke-dasharray="3 3"/>
+      <text x="606" y="80" text-anchor="middle" fill="#2f6bff">└ MCS · 4 tied ┘</text>
+      <!-- dots: schematic, by season-average WIS; 4 tied cluster right, 3 strung out left -->
+      <circle cx="75"  cy="52" r="5" fill="#9aa0a8"/><text x="75" y="40" text-anchor="start" fill="#5b616e">SigSci-CREG</text>
+      <circle cx="200" cy="52" r="5" fill="#9aa0a8"/>
+      <circle cx="488" cy="52" r="5" fill="#9aa0a8"/><text x="488" y="40" text-anchor="middle" fill="#5b616e">UMass</text>
+      <circle cx="578" cy="52" r="5" fill="#2f6bff"/>
+      <circle cx="590" cy="52" r="5" fill="#2f6bff"/>
+      <circle cx="618" cy="52" r="5" fill="#2f6bff"/>
+      <circle cx="632" cy="52" r="6.5" fill="#b8780a"/>
+      <text x="648" y="34" text-anchor="end" fill="#b8780a" font-weight="700">PSI-DICE ♚</text>
+    </svg>
+    <div style="font-size:11.5px;color:var(--t2);margin-top:-2px">The top 4 sit in a band narrower than the gap to the rest — the “winner” is one dot in a tight cluster.</div>
+  </div>
+
+  <div class="nominal"><b>Nominal #1: PSI-DICE</b> — ahead by <b>0.19%</b> (0.03 bootstrap SE). <span class="mut">Descriptive, conditional on the realized winner — not a significance test.</span></div>
+
+  <div class="artifacts">
+    <div><span class="badge"><span class="k">robustness</span><span class="v">too close to call · MCS=4/7 · k*=1/31</span></span><span class="cfgtag">FluSight'22 · relWIS · α.10</span></div>
+    <div class="line">"Ranking robustness (<span class="u">selectionfragility.org</span>): the top 4 of 7 models are statistically indistinguishable (MCS, α=0.10); the nominal #1's lead survives deletion of only k*=1 of 31 weeks."</div>
+    <div class="details">▸ details:  the 16 pivotal weeks · per-model MCS p-values · means ± SE · bootstrap reps/block/seed · JSON twin</div>
+  </div>
+</div>
+</body></html>
