@@ -12,6 +12,7 @@ format:
     include-in-header:
       - ../docs/_fonts.html
       - _social.html
+    include-before-body: _backlink.html
     toc: true
     code-copy: true
     code-overflow: wrap
