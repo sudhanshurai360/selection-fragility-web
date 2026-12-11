@@ -9,7 +9,9 @@ format:
     theme:
       light: [cosmo, ../docs/theme-light.scss]
       dark: [darkly, ../docs/theme-dark.scss]
-    include-in-header: ../docs/_fonts.html
+    include-in-header:
+      - ../docs/_fonts.html
+      - _social.html
     toc: true
     code-copy: true
     code-overflow: wrap
