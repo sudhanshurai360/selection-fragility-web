@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../css/tokens.css"/>
+<link rel="stylesheet" href="../css/site.css"/>
+<style>
+  /* Frame-capture shell only -- everything inside .card.demo is the real site's own
+     design system (css/tokens.css + css/site.css), reused as-is, not reinvented. */
+  html,body{background:var(--bg)}
+  body{display:flex;justify-content:center;padding:40px}
+  .capture{width:660px}
+  .capture .card.demo{box-shadow:none}
+  .brandrow{display:flex;align-items:center;gap:10px;font-family:var(--font-display);
+    font-weight:700;font-size:20px;color:var(--ink);margin-bottom:18px}
+  .brandrow .crown{color:var(--accent);font-size:22px}
+  .caseline{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:14px}
+  .namehidden{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:14px;text-align:center}
+  .bar-row{transition:none !important}
+
+  /* Headless Chrome doesn't paint native <input type=range> accent-color reliably --
+     a plain custom slider guarantees the blue fill/thumb actually render in the GIF. */
+  .custom-slider{position:relative;height:28px;display:flex;align-items:center}
+  .custom-track{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:var(--border-strong)}
+  .custom-fill{position:absolute;left:0;height:6px;border-radius:3px;background:var(--accent)}
+  .custom-thumb{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--accent);
+    border:3px solid var(--bg);box-shadow:0 1px 4px rgba(16,17,23,.3);transform:translate(-50%,-50%);top:50%}
+  .seg-tick{position:absolute;top:50%;width:2px;height:12px;background:var(--border-strong);
+    transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<div class="capture" id="capture">
+  <div class="brandrow"><span class="crown">&#9812;</span> selection&#8209;fragility</div>
+  <div class="caseline">CDC FluSight 2022&ndash;23 &middot; real relative WIS &middot; names hidden for this preview</div>
+
+  <div class="card demo">
+    <div class="demo-toolbar">
+      <span class="demo-tag">Live leaderboard</span>
+      <span class="demo-tag demo-tag-lang">Python = R</span>
+    </div>
+
+    <div class="board" id="board"></div>
+
+    <div class="slider-wrap">
+      <div class="slider-row">
+        <button class="stepper" disabled>&minus;</button>
+        <div class="slider-track-wrap custom-slider">
+          <div class="custom-track"></div>
+          <div class="custom-fill" id="sliderFill"></div>
+          <div class="seg-tick" style="left:20%"></div>
+          <div class="seg-tick" style="left:40%"></div>
+          <div class="seg-tick" style="left:60%"></div>
+          <div class="seg-tick" style="left:80%"></div>
+          <div class="custom-thumb" id="sliderThumb"></div>
+          <span class="kstar-tick" id="kstarTick" style="left:40%"><span>k*</span></span>
+        </div>
+        <button class="stepper" disabled>+</button>
+      </div>
+      <div class="slider-labels"><span>keep all</span><span class="slider-max-label">remove 1</span></div>
+      <div class="slider-foot">
+        <span class="slider-readout" id="sliderReadout"></span>
+      </div>
+      <div class="deleted-chips" id="deletedChips"></div>
+    </div>
+
+    <div class="verdict" data-class="fragile">
+      <div class="verdict-head">
+        <span class="verdict-badge">&#9873; Fragile</span>
+        <span class="verdict-kstar">k*=1<small>weeks to flip</small></span>
+      </div>
+      <p class="verdict-text" id="verdictText"></p>
+      <p class="verdict-sub">The top 4 models fall within the 95% model-confidence set &mdash; statistically tied.</p>
+      <div class="meter">
+        <div class="meter-bar"><span class="meter-marker" style="left:10.8%"></span></div>
+        <div class="meter-caption">k* = 1 &middot; MCS size 4 &middot; 3% of weeks</div>
+      </div>
+    </div>
+  </div>
+  <div class="namehidden">pip install selection&#8209;fragility &middot; install.packages("selectionfragility") &middot; watch it flip</div>
+</div>
+
+<script>
+// Real computed values (mean relative WIS, lower=better), from
+// data/sources/flusight_relwis_2022-2023.csv. Models are lettered A..G by
+// their n=0 (keep-all) rank, so "Model A" is always the opening #1 -- makes
+// the single real flip (removing the one witness week, 2023-03-06) legible
+// as an actual position swap instead of an abstract relabeling.
+const LETTERS = ["A","B","C","D","E","F","G"];
+const VAL0 = {A:0.6307, B:0.6319, C:0.6682, D:0.6776, E:0.7742, F:1.0631, G:1.1845};
+const VAL1 = {A:0.6336, B:0.6239, C:0.6687, D:0.6761, E:0.7726, F:1.0604, G:1.1939};
+const GMIN = 0.6239, GMAX = 1.1939;
+
+const ROW_H = 56, ROW_GAP = 10;
+function rankTop(rank){ return (rank-1) * (ROW_H + ROW_GAP); }
+function goodnessPct(v){ const pad=(GMAX-GMIN)*0.08; return 10+88*((GMAX-v+pad)/(GMAX-GMIN+2*pad)); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function ease(p){ return p<0.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2; }
+
+const board = document.getElementById("board");
+board.style.position = "relative";
+board.style.height = (7*ROW_H + 6*ROW_GAP) + "px";
+
+const rowEls = {};
+LETTERS.forEach(L=>{
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.style.position = "absolute"; row.style.left = "0"; row.style.right = "0";
+  // An opaque background is what actually lets the higher z-index row mask the
+  // one behind it during the slide -- without it, z-index only orders paint, it
+  // doesn't stop the two rows' same-position text glyphs from bleeding through.
+  row.style.background = "var(--surface)";
+  row.innerHTML =
+    `<div class="bar-name"><span class="rank num"></span><span class="label">Model ${L}</span></div>` +
+    `<div class="bar-track"><div class="bar-fill"></div><span class="win-pill hidden">WINNER</span></div>` +
+    `<div class="bar-val num"></div>`;
+  board.appendChild(row);
+  rowEls[L] = row;
+});
+
+function render(t){
+  // hold at n=0, then a real (not crossfaded) slide A<->B, then hold at n=1
+  // The track is paced as 5 equal stops (0/20/40/60/80/100%), each held briefly,
+  // with the one real transition (0 weeks removed -> 1 week removed) playing out
+  // between stop 1 (20%) and stop 2 (40%) -- not immediately at the first stop.
+  // Positions past 40% keep holding the post-flip state; nothing new happens
+  // there, they just pace out the rest of the (real, k*=1) track.
+  const STOPS = [0, 0.20, 0.40, 0.60, 0.80, 1.0];
+  const HOLD_W = [2, 1, 2, 1, 1, 3], TRANS_W = [1, 1, 1, 1, 1];
+  const WEIGHTS = [];
+  for (let i = 0; i < STOPS.length; i++) {
+    WEIGHTS.push({ type: "hold", pos: STOPS[i], w: HOLD_W[i] });
+    if (i < TRANS_W.length) WEIGHTS.push({ type: "trans", from: STOPS[i], to: STOPS[i+1], w: TRANS_W[i] });
+  }
+  const TOTALW = WEIGHTS.reduce((s, g) => s + g.w, 0);
+  function posFrac(tt){
+    let acc = 0;
+    for (const seg of WEIGHTS) {
+      const w = seg.w / TOTALW;
+      if (tt < acc + w || seg === WEIGHTS[WEIGHTS.length-1]) {
+        const local = Math.min(1, Math.max(0, (tt - acc) / w));
+        return seg.type === "hold" ? seg.pos : lerp(seg.from, seg.to, ease(local));
+      }
+      acc += w;
+    }
+    return 1;
+  }
+
+  const pos = posFrac(t);
+  const subp = Math.max(0, Math.min(1, (pos - 0.20) / 0.20)); // flip plays out over 20%->40%
+  const flipped = subp > 0.5;
+
+  LETTERS.forEach(L=>{
+    const rank0 = LETTERS.indexOf(L) + 1; // A=1..G=7 by construction
+    let rank1 = rank0;
+    if (L === "A") rank1 = 2; else if (L === "B") rank1 = 1;
+    const top = lerp(rankTop(rank0), rankTop(rank1), subp);
+    const val = lerp(VAL0[L], VAL1[L], subp);
+    const el = rowEls[L];
+    el.style.top = top.toFixed(1) + "px";
+    el.style.zIndex = L === "B" ? 2 : 1; // the riser passes in front, not blended
+    el.querySelector(".bar-fill").style.width = goodnessPct(val).toFixed(1) + "%";
+    el.querySelector(".bar-val").textContent = val.toFixed(4);
+    el.querySelector(".rank").textContent = Math.round(top / (ROW_H + ROW_GAP)) + 1;
+    let role = "other";
+    if (L === "A") role = flipped ? "rival" : "winner";
+    else if (L === "B") role = flipped ? "winner" : "rival";
+    el.dataset.role = role;
+    el.querySelector(".win-pill").classList.toggle("hidden", role !== "winner");
+  });
+
+  const showN = flipped ? 1 : 0;
+  document.getElementById("sliderFill").style.width = (pos * 100).toFixed(1) + "%";
+  document.getElementById("sliderThumb").style.left = (pos * 100).toFixed(1) + "%";
+  document.getElementById("sliderReadout").textContent = `Remove ${showN} of 31 worst weeks`;
+  document.getElementById("deletedChips").innerHTML = flipped
+    ? '<span class="chip">2023-03-06</span>' : "";
+  document.getElementById("verdictText").innerHTML = flipped
+    ? 'Removing <b>1 of 31</b> weeks changes the winner &mdash; from <b>Model A</b> to <b>Model B</b>.'
+    : 'Winner: <b>Model A</b>. Remove <b>1 more</b> week and the ranking flips.';
+}
+
+const params = new URLSearchParams(location.search);
+const t = params.has("t") ? parseFloat(params.get("t")) : 0;
+render(t);
+</script>
+</body>
+</html>
