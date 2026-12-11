@@ -1,8 +1,8 @@
 """Builds cases/leaderboard-fragility-examples.ipynb: the single, merged notebook.
-Raw-API-first demo for each real case, plus two appendix checks: the cherry-pick distribution +
-seed sweep, and the AMIP-vs-k* objection. A block-length sweep, a bi-weekly re-aggregation check,
-and denser per-case legal/license paragraphs live in cases/archive/ instead (the license detail
-itself is in DATA_SOURCES.md either way).
+Raw-API-first demo for each real case, plus three appendix checks: the cherry-pick distribution +
+seed sweep, the AMIP-vs-k* objection, and a light deletion-unit sensitivity check (bi-weekly
+re-aggregation). A fuller block-length sweep and denser per-case legal/license paragraphs still
+live in cases/archive/ instead (the license detail itself is in DATA_SOURCES.md either way).
 
 Run from anywhere; writes next to this script's repo root:
     python build_examples.py
@@ -50,6 +50,7 @@ time, then checks whether the result is cherry-picked and whether it's just a kn
 [4. Open LLM Leaderboard v2 (fragile)](#case4) ·
 [Is this cherry-picked?](#cherry) ·
 [Isn't this just AMIP?](#amip) ·
+[Isn't the deletion unit arbitrary?](#deletion-unit) ·
 [Try it on your own data](#yourdata)
 
 > **Vendor-neutral.** Every finding here is about the ranking *method*, never about any model,
@@ -380,6 +381,63 @@ Starkest on the robust case: linear never predicts a flip at any of the 52 possi
 while k\\* finds one at 32. The closer analog for the name is the clinical-trials Fragility Index
 (Walsh et al., 2014) -- exact, finite-sample, and about a discrete decision, which neither
 Hampel's (1971) asymptotic breakdown point nor the AMIP family fully share.
+""")
+
+# ===========================================================================
+# 8.5. Isn't the deletion unit arbitrary?
+# ===========================================================================
+md(r"""
+<a name="deletion-unit"></a>
+## Isn't the deletion unit arbitrary?
+
+It's genuinely a modeling choice -- week for 2022-23, jurisdiction for 2023-24, each matching how
+that panel was built. We don't have the other unit's panel for either season, so testing a switch
+directly isn't possible here. What *is* testable: does the 2022-23 verdict survive a **coarser**
+version of the same unit -- pairing the 31 weeks into 2-week blocks -- and does it matter how the
+one leftover week (31 is odd) gets handled?
+""")
+
+code("""
+def _biweekly(v, keep_leftover):
+    pairs = [v[i:i + 2].mean() for i in range(0, len(v) - len(v) % 2, 2)]
+    if keep_leftover and len(v) % 2:
+        pairs.append(v[-1])  # the odd week out becomes its own 1-week "block"
+    return np.array(pairs)
+
+for keep in (True, False):
+    L_biweekly = {m: _biweekly(v, keep_leftover=keep) for m, v in L_2223.items()}
+    w = pooled_winner(L_biweekly)
+    # block=3, matching the weekly case above -- the biweekly series is still chronologically
+    # ordered (a coarser version of the same time series), not an i.i.d. row order.
+    members_bw, p_bw = model_confidence_set(L_biweekly, alpha=0.10, block=3)
+    k_bw, opp_bw, _ = decision_breakdown(L_biweekly, a=w)
+    n = len(next(iter(L_biweekly.values())))
+    label = "keep leftover" if keep else "drop leftover"
+    print(f"2-wk, {label} ({n}): MCS={len(members_bw)}/{len(L_biweekly)} (p={p_bw:.2f})  nominal #1={w}  k*={k_bw}/{n}")
+
+# The claim above (the dropped leftover week is a *different* week from decision_breakdown's own
+# k*=1 witness on the full weekly panel, but removing it alone flips the winner the same way) --
+# shown directly, not just asserted. `removed` is still the full-panel hero case's own witness
+# index from earlier in this notebook (section 1); print both weeks so the "different week" half
+# of the claim is visible here too, not just the flip:
+leftover_week = weeks_2223[-1]
+witness_week = weeks_2223[removed[0]]
+print(f"Full-panel single witness week: {witness_week}  vs. biweekly leftover week: {leftover_week}"
+      f"  ({'same' if witness_week == leftover_week else 'different'} week)")
+L_single_drop = {m: v[:-1] for m, v in L_2223.items()}
+print(f"Dropping only the leftover week ({leftover_week}) from the original 31-week panel: "
+      f"winner -> {pooled_winner(L_single_drop)}")
+""")
+
+md("""
+**MCS stays 4 of 7 tied, both ways -- the verdict doesn't move.** What *does* move is the nominal
+#1's name: keeping the leftover week as its own block stays `PSI-DICE`; dropping it flips to
+`MOBS-GLEAM_FLUH`. That's a *different* week than the one `decision_breakdown` names as its own
+minimal witness above -- but removing it alone flips the pooled winner the same way, so it isn't a
+fluke of the biweekly grouping, just a different member of the same small set of individually-
+sufficient weeks. That's the honest finding here -- even a straightforwardly-picked case still has
+a preprocessing choice (the deletion unit, and how its edge case gets handled) behind the headline
+numbers, and the thing that's been checked and holds is the MCS, not the specific nominal-#1 name.
 """)
 
 # ===========================================================================

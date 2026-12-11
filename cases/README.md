@@ -2,7 +2,7 @@
 
 Status: flagship notebook built, executed, and verified against upstream sources.
 
-- `leaderboard-fragility-examples.ipynb` — THE FLAGSHIP NOTEBOOK (and the one to link). 31 cells,
+- `leaderboard-fragility-examples.ipynb` — THE FLAGSHIP NOTEBOOK (and the one to link). 34 cells,
   function-first: each of the four real cases calls the package's own `model_confidence_set` /
   `decision_breakdown` / `pooled_winner` directly and prints the result, then shows the same
   result as a styled card via `robustness_card.py` (imported, not inlined — run this notebook
@@ -11,7 +11,11 @@ Status: flagship notebook built, executed, and verified against upstream sources
   fragile) → "is this cherry-picked?" (cross-board distribution table + a live bootstrap-seed
   sensitivity check, seeds 0-20, MCS membership never moves on any panel) → "isn't this just
   AMIP?" (a live pairwise comparison, exact k\* vs. AMIP's linear approximation, 22 of 27
-  opponent pairs diverge) → run-your-own-data + citations. Executed with real outputs baked in.
+  opponent pairs diverge) → "isn't the deletion unit arbitrary?" (a light sensitivity check:
+  re-aggregates the hero case's 31 weeks into 2-week blocks two ways; MCS stays 4/7 tied either
+  way, but the nominal #1's name flips depending on how the one leftover/odd week is handled) →
+  run-your-own-data + citations. Executed with real outputs baked in; live at
+  selectionfragility.org/cases/.
 - `build-script/build_examples.py` — generates the notebook from `cases/robustness_card.py` +
   the `data/sources/*.csv` files (so the notebook's content is reproducible from source, not
   hand-edited .ipynb JSON). Re-run this after any helper or data change, then re-execute.
